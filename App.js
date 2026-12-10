@@ -1,36 +1,70 @@
-import {StatusBar} from 'expo-status-bar';
 import {
-    Pressable,
     StyleSheet,
-    Switch,
+    View,
     Text,
-    TouchableOpacity, TouchableWithoutFeedback,
-    View
+    TouchableOpacity,
+    TouchableWithoutFeedback,
+    Pressable,
+    Switch
 } from 'react-native';
 import {useState} from "react";
 
 export default function App() {
+    const [accion, setAccion] = useState('nada');
+    const [isDisabled, setIsDisabled] = useState(false);
+
     return (
         <View style={styles.container}>
             <Text>
-                Activado
+                Activado:
             </Text>
             <Switch
-
+                onValueChange={() => setIsDisabled(!isDisabled)}
+                value={!isDisabled}
             />
+
             <Text>
-                {/* Accion */}
+                { accion }
             </Text>
-            <Pressable>
 
+            <Pressable
+                onPressIn={() => setAccion('Pressable In')}
+                onPressOut={() => setAccion('Pressable Out')}
+                onLongPress={() => setAccion('Pressable Long')}
+                disabled={isDisabled}
+            >
+                {({pressed}) => (
+                    <View style={[styles.card, !pressed && styles.shadow]}>
+                        <View style={styles.mockImage}/>
+                        <Text>
+                            { pressed ? 'Tarjeta presionada.' : 'Tarjeta no presionada.' }
+                        </Text>
+                    </View>
+                )}
             </Pressable>
-            <TouchableOpacity>
-
+            <TouchableOpacity
+                activeOpacity={0.2}
+                onPress={() => setAccion('Opacity')}
+                disabled={isDisabled}
+            >
+                <View style={[styles.card, styles.shadow]}>
+                    <View style={styles.mockImage}/>
+                    <Text>
+                        Esta es una tarjeta.
+                    </Text>
+                </View>
             </TouchableOpacity>
-            <TouchableWithoutFeedback>
-
+            <TouchableWithoutFeedback
+                disabled={isDisabled}
+                onPress={() => setAccion('Without Feedback')}
+            >
+                <View style={[styles.card, styles.shadow]}>
+                    <View style={styles.mockImage}/>
+                    <Text>
+                        Esta es una tarjeta.
+                    </Text>
+                </View>
             </TouchableWithoutFeedback>
-            <StatusBar style="auto"/>
         </View>
     );
 }
